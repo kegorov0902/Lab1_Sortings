@@ -56,7 +56,7 @@ int main() {
 	quickSort(currentArray, arraySize);
 	end = clock();
 	double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
+	printf("Quick sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
 	//добавить данные в массивы times, names!
 
 	//выводим таблицу

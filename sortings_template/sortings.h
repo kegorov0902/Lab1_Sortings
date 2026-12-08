@@ -66,6 +66,41 @@ void mergeSort(int* array, int arraySize) {
 }
 
 //быстрая сортировка
+
+static void quickSortRange(int* array, int left, int right) {
+    if (left >= right)
+        return;
+
+    int i = left;
+    int j = right;
+
+    int pivot = array[left + (right - left) / 2];
+
+    while (i <= j) {
+        while (array[i] < pivot)
+            i++;
+
+        while (array[j] > pivot)
+            j--;
+
+        if (i <= j) {
+            int temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+
+            i++;
+            j--;
+        }
+    }
+
+    if (left < j)
+        quickSortRange(array, left, j);
+
+    if (i < right)
+        quickSortRange(array, i, right);
+}
+
 void quickSort(int* array, int arraySize) {
-	printf("Quick sort on %d element array\n", arraySize);
+    if (arraySize > 1)
+        quickSortRange(array, 0, arraySize - 1);
 }
